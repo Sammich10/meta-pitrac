@@ -1,7 +1,8 @@
 require pitrac-image-base.inc
 
 BOOT_MEDIA = "usb"
-CMDLINE_ROOT_PARTITION = "/dev/sda2"
+IMAGE_BOOT_FILES:append = " cmdline-usb.txt;cmdline.txt"
+do_image_wic[depends] += "rpi-cmdline:do_deploy"
 
 ROOTFS_POSTPROCESS_COMMAND:append = " install_target_fstab ;"
 
